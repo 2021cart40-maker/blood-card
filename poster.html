@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<title>Blood Camp Poster</title>
+
+<style>
+    body {
+        text-align: center;
+        font-family: sans-serif;
+    }
+
+    /* Poster full area */
+    #poster {
+        width: 1100px;
+        height: 1100px;
+        margin: auto;
+        position: relative;
+        background-image: url('blood-camp-poster.jpg'); 
+        background-size: cover;
+        background-position: center;
+        border: 1px solid #555;
+    }
+
+    /* PHOTO BOX (same size as your poster design) */
+    #photoBox {
+        width: 180px;
+        height: 200px;
+        border: 3px solid #000;
+        position: absolute;
+        top: 230px;     
+        left: 400px;     
+        overflow: hidden;
+        background: white;
+    }
+
+    #photoPreview {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* NAME text (photo ?? ???????) */
+    #nameDisplay {
+        position: absolute;
+        top: 300px;      
+        left: 600px;     
+        font-size: 28px;
+        font-weight: bold;
+        color: #000080;
+        width: 220px;
+        text-align: left;
+        word-wrap: break-word;
+    }
+
+    #controls {
+        margin-top: 20px;
+    }
+</style>
+
+</head>
+<body>
+
+<h2>?? Photo Upload + Name + JPG Download</h2>
+
+<!-- POSTER -->
+<div id="poster">
+
+    <!-- Photo box -->
+    <div id="photoBox">
+        <img id="photoPreview" src="">
+    </div>
+
+    <!-- Name Display -->
+    <div id="nameDisplay"></div>
+
+</div>
+
+
+<!-- Controls -->
+<div id="controls">
+    <label><b>Upload Photo:</b></label><br>
+    <input type="file" id="fileInput" accept="image/*">
+    <br><br>
+
+    <label><b>Student Name:</b></label><br>
+    <input type="text" id="nameInput" placeholder="Enter Name" style="padding:6px; width:250px;">
+    <br><br>
+
+    <button onclick="downloadJPG()">Download JPG</button>
+</div>
+
+
+<!-- html2canvas for JPG export -->
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+
+<script>
+/* PHOTO PREVIEW */
+document.getElementById("fileInput").addEventListener("change", function () {
+    let reader = new FileReader();
+    reader.onload = function () {
+        document.getElementById("photoPreview").src = reader.result;
+    };
+    reader.readAsDataURL(this.files[0]);
+});
+
+/* NAME LIVE PREVIEW */
+document.getElementById("nameInput").addEventListener("input", function () {
+    document.getElementById("nameDisplay").innerText = this.value;
+});
+
+/* DOWNLOAD JPG */
+function downloadJPG() {
+    let poster = document.getElementById("poster");
+
+    html2canvas(poster).then(canvas => {
+        let link = document.createElement("a");
+        link.download = "blood-camp-poster.jpg";
+        link.href = canvas.toDataURL("image/jpeg");
+        link.click();
+    });
+}
+</script>
+
+</body>
+</html>
